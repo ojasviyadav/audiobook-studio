@@ -1,1 +1,19 @@
-["Te04", "Te05", "Te06", "Te0R", "Te0S", "Te0T", "Tex0", "Tex1", "Tex2", "Tex3", "Tg04", "Tg05", "Tg0K", "Tg0L", "Tg0R", "Tg0S", "Tg0X", "Tg0Y", "Tg0d", "Tg0e", "Tg0j", "Tg0k", "Tg0y", "Tg0z", "Tg1E", "Tg1F", "Tg1U", "Tg1V", "Tg1c", "Tg1d", "Tg1k", "Tg1l", "Tpx0", "Tpx1", "Tpx2", "Tpx3", "Tpx4", "Tpx5", "Tpx8", "Tpx9", "TpxA", "TpxB", "TpxC", "TpxD"]
+{
+  "Apple M4 Pro": {
+    "checked_on": "M4 Pro (original release)",
+    "keys": ["Te04", "Te05", "Te06", "Te0R", "Te0S", "Te0T", "Tex0", "Tex1", "Tex2", "Tex3", "Tg04", "Tg05", "Tg0K", "Tg0L", "Tg0R", "Tg0S", "Tg0X", "Tg0Y", "Tg0d", "Tg0e", "Tg0j", "Tg0k", "Tg0y", "Tg0z", "Tg1E", "Tg1F", "Tg1U", "Tg1V", "Tg1c", "Tg1d", "Tg1k", "Tg1l", "Tpx0", "Tpx1", "Tpx2", "Tpx3", "Tpx4", "Tpx5", "Tpx8", "Tpx9", "TpxA", "TpxB", "TpxC", "TpxD"],
+    "min_live": {
+      "Tp": 1,
+      "Te": 1,
+      "Tg": 1
+    }
+  },
+  "Apple M5 Pro": {
+    "checked_on": "Mac17,8, 18-core CPU (6+12), macOS 27.2.1; keys enumerated from the SMC and confirmed to rise under CPU and MLX GPU load",
+    "keys": ["Tp00", "Tp04", "Tp08", "Tp0C", "Tp0G", "Tp0K", "Tp0O", "Tp0R", "Tp0U", "Tp0X", "Tp0a", "Tp0d", "Tp0g", "Tp0j", "Tp0m", "Tp0p", "Tp0u", "Tp0y", "Tp1E", "Tp1I", "Tp1Q", "Tp1U", "Tp1g", "Tg08", "Tg0C", "Tg0O", "Tg0R", "Tg0U", "Tg0X", "Tg0a", "Tg0d", "Tg0g", "Tg0j", "Tg12", "Tg16", "Tg1I", "Tg1M", "Tg1Q", "Tg1U", "Tg1Y", "Tg1c", "Tg1k", "Tg1o", "Tg1x", "Tg29", "Tg2D", "Tg2P", "Tg2T", "Tg2X", "Tg2b", "Tg2f", "Tg2j", "Tg2n", "Tg2r", "Tg3B", "Tg3F", "Tg3R", "Tg3V", "Tg3Z", "Tg3d", "Tg3h", "Tg3l", "Tg3t", "Tg3x", "Tg43"],
+    "min_live": {
+      "Tp": 11,
+      "Tg": 21
+    }
+  }
+}

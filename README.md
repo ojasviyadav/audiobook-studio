@@ -35,7 +35,7 @@ Choose a book, select a preset voice, and start. Audiobook Studio saves finished
 - **Watch the heat.** Separate CPU and GPU readings control both workers. Missing readings pause processing.
 - **Useful errors.** Short recovery messages link to local diagnostic reports. Reports are not sent to a server.
 
-**Current scope:** a source-built macOS app, tested on an M4 Pro with 48 GB of memory. It is not a notarized, standalone download. The repository, Python environments, model files, FFmpeg, and temperature reader remain part of the installation. Other Apple Silicon models need sensor validation.
+**Current scope:** a source-built macOS app, tested on an M4 Pro with 48 GB of memory. It is not a notarized, standalone download. The repository, Python environments, model files, FFmpeg, and temperature reader remain part of the installation. Temperature sensors are also checked on an M5 Pro with 48 GB; other Apple Silicon models need sensor validation.
 
 ## Choose your narrator
 
@@ -96,7 +96,7 @@ zsh App/build-app.sh
 open "Audiobook Studio.app"
 ```
 
-The bundled sensor keys were checked on an **M4 Pro**. Do not assume they cover another chip. The guard requires valid CPU and GPU readings before narration can run.
+`vendor/smctemp/sensor_keys.json` holds one sensor profile per chip. Profiles exist for the **M4 Pro** and the **M5 Pro**, each checked on real hardware. On any other chip, **Check Setup** and **Make sample** stop with a message naming the chip; no readings are guessed. The guard requires valid CPU and GPU readings before narration can run. See [adding a sensor profile](docs/local-usage.md#adding-a-sensor-profile).
 
 ### 2. Set up Qwen
 

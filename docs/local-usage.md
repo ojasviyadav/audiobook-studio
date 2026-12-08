@@ -51,7 +51,13 @@ The source is in `App/Sources`. `app_bridge.py` connects the Swift app to the co
 - A missing temperature reading pauses processing. A failed monitor stops its workers.
 - Final checks verify section order, chapter markers, duration, and audio decoding. Chunks cover all input text. Kokoro also reports the text it processed. Qwen and Voxtral do not prove that every input word was spoken correctly; listen to samples and check the result.
 
-The temperature limit is a target, not a hardware guarantee. Other apps and GPU work already in progress can raise the temperature after a pause. Sensor names are not a public Apple interface. This sensor configuration has only been checked on the current M4 Pro.
+The temperature limit is a target, not a hardware guarantee. Other apps and GPU work already in progress can raise the temperature after a pause. Sensor names are not a public Apple interface. Sensor profiles have been checked on the M4 Pro and the M5 Pro only. A chip without a profile is refused at setup, before any narration starts.
+
+### Adding a sensor profile
+
+SMC key names differ between chip generations. For example, the M4 Pro uses `Tpx*`, `Te*` and `Tg04`/`Tg05`, while the M5 Pro has no `Te*` or `Tpx*` keys and uses `Tp00`–`Tp1g` and `Tg08`–`Tg43`. The M4 Pro key list therefore returns no CPU readings on an M5 Pro, and the guard stops after 60 seconds.
+
+To add a chip, list its keys with `vendor/smctemp/smctemp -l`. Read the `Tp*` and `Tg*` keys with `read_sensors` at idle, under CPU load, and under MLX GPU load. Add only keys whose readings rise with load. Add an entry named exactly as `sysctl -n machdep.cpu.brand_string` prints it, with its `keys` and the minimum live readings per group in `min_live`. Every profile must require CPU (`Tp`) and GPU (`Tg`) readings.
 
 ## Setup
 
