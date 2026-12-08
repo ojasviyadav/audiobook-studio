@@ -14,6 +14,7 @@ import uuid
 import convert
 from scripts.runtime_settings import DEFAULTS, AUDIO_KEYS, validate, atomic_json, lock_audio_settings
 from scripts.tts_contract import narration_batches, audio_signature, MODELS
+from scripts import thermal_sensors
 
 REPO = Path(__file__).resolve().parent
 
@@ -102,6 +103,9 @@ def check(config):
         if not Path(python).is_file(): raise ValueError('Install the MLX runtime in Setup first.')
     for file in ['read_sensors','sensor_keys.json']:
         if not (Path(config['sensor_dir'])/file).is_file():problems.append(f'Missing temperature reader: {file}')
+    if not any(p.startswith('Missing temperature reader') for p in problems):
+        try: thermal_sensors.read_temperatures(config['sensor_dir'],thermal_sensors.load_profile(config['sensor_dir']))
+        except Exception as exc: problems.append(f'Temperature sensors: {exc}')
     for tool in ['ffmpeg','ffprobe']:
         if not shutil.which(tool):problems.append(f'{tool} was not found.')
     result=subprocess.run([python,'-c',imports],capture_output=True,text=True,timeout=60)
@@ -142,7 +146,7 @@ def dispatch(request):
         atomic_json(REPO/'.active-project.json',dict(project=str(sample)))
         with (sample/'app-job.log').open('a') as log:
             result=subprocess.run([sys.executable,str(REPO/'convert.py'),'run',str(sample)],stdout=log,stderr=log)
-        if result.returncode: raise ValueError('Sample failed. See '+str(sample/'kokoro-audiobook.log'))
+        if result.returncode: raise ValueError('Sample failed. See '+str(sample/'app-job.log'))
         return dict(message='Sample ready. The book settings were not changed.',preview=str(sample/'Sample.m4b'))
     if action=='prepare':
         config=validate(request['config'])

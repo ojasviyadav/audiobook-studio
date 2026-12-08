@@ -8,6 +8,7 @@ import subprocess
 import sys
 import time
 from runtime_settings import DEFAULTS, validate
+import thermal_sensors
 
 CODE = Path(__file__).resolve().parent
 ROOT = Path(os.environ['AUDIOBOOK_PROJECT']).resolve()
@@ -77,17 +78,8 @@ class Gate:
                     self.reason = 'Processing'
         return self.running
 
-def read_temperatures(keys):
-    result = subprocess.run([str(SENSORS / 'read_sensors'), *keys],
-                            capture_output=True, text=True, timeout=2)
-    if result.returncode:
-        raise RuntimeError(result.stderr.strip() or 'Sensor read failed')
-    values = json.loads(result.stdout)
-    if not set(values).issubset(keys) or not all(isinstance(v, (int, float)) and math.isfinite(v) and 20 <= v <= 150 for v in values.values()):
-        raise RuntimeError('Incomplete or invalid sensor readings')
-    if sum(k.startswith('Tp') for k in values) < 1 or sum(k.startswith('Tg') for k in values) < 1 or not any(k.startswith('Te') for k in values):
-        raise RuntimeError('Live CPU or GPU sensor group is unavailable')
-    return values
+def read_temperatures(profile):
+    return thermal_sensors.read_temperatures(SENSORS, profile)
 
 def main():
     def stop(signum, frame):
@@ -95,9 +87,8 @@ def main():
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGINT, stop)
     command = sys.argv[1:] or [str(PYTHON), str(CODE / 'parallel_narration.py')]
-    keys = json.loads((SENSORS / 'sensor_keys.json').read_text())
-    assert sum(k.startswith('Tp') for k in keys) >= 4
-    assert sum(k.startswith('Tg') for k in keys) >= 4
+    # Refuse an unchecked chip at once rather than after 60 s of failed reads.
+    profile = thermal_sensors.load_profile(SENSORS)
     gate = Gate()
     proc = None
     stopped = False
@@ -117,7 +108,7 @@ def main():
             try:
                 config_path = ROOT/'book.json'
                 gate.settings = validate(json.loads(config_path.read_text())) if config_path.exists() else dict(DEFAULTS)
-                values = read_temperatures(keys)
+                values = read_temperatures(profile)
                 hottest_key = max(values, key=values.get)
                 temperature = values[hottest_key]
                 peak = max(peak, temperature)
